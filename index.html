@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kerupuk Atom Narita — kerupuk atom ikan tenggiri renyah asli Moro, Kepulauan Riau. Pilihan 500 g dan 1 kg, gratis ambil di Moro atau kirim seluruh Indonesia." />
+  <meta name="theme-color" content="#fbf8f2" />
+  <title>Kerupuk Atom Narita — Moro, Kepulauan Riau</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='14' r='9' fill='%23d97706' fill-opacity='0.22' stroke='%23b45309' stroke-width='2'/%3E%3Ccircle cx='16' cy='14' r='3.6' fill='%23d97706'/%3E%3Cpath d='M5 25c3-2.4 5.5 2.4 8.5 0s5.5 2.4 8.5 0 3.5 1.2 5 0' fill='none' stroke='%23b45309' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="14" r="9" fill="var(--cracker-1)" fill-opacity="0.22" stroke="var(--primary)" stroke-width="2" />
+            <circle cx="16" cy="14" r="3.6" fill="var(--cracker-1)" />
+            <path d="M5 25c3-2.4 5.5 2.4 8.5 0s5.5 2.4 8.5 0 3.5 1.2 5 0" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Narita</span>
+          <span id="brand-subtitle" class="brand-subtitle">Moro · Kepri</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="lang-id" class="lang-btn is-active" aria-pressed="true">ID</button>
+          <button type="button" id="lang-en" class="lang-btn" aria-pressed="false">EN</button>
+        </div>
+
+        <button type="button" id="header-bag-btn" class="bag-btn" aria-haspopup="dialog" aria-controls="order-modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span id="header-bag-label" class="bag-label">Tas</span>
+          <span id="header-bag-count" class="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container page-main">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+        <span id="hero-badge">Asli Moro, Kepulauan Riau</span>
+      </div>
+
+      <h1 id="hero-title" class="hero-title">
+        Kerupuk Atom Ikan Tenggiri, Renyah &amp; Gurih Alami
+      </h1>
+
+      <p id="hero-desc" class="hero-desc">
+        Dibuat segar di Moro dalam 4 varian favorit. Pilih kemasan 500 g atau 1 kg — gratis ambil di tempat atau kirim ke seluruh Indonesia.
+      </p>
+
+      <div id="hero-trust" class="trust-row"></div>
+
+      <div class="hero-ctas">
+        <a href="#products" id="hero-cta-primary" class="btn btn-primary">Pilih Varian</a>
+        <a href="#how-to-order" id="hero-cta-secondary" class="btn btn-secondary">Cara Pesan</a>
+      </div>
+    </section>
+
+    <!-- Product Catalog -->
+    <section id="products" class="section-block">
+      <div class="catalog-head">
+        <div class="section-intro">
+          <h2 id="products-heading" class="section-title">4 Varian Pilihan</h2>
+          <p id="products-sub" class="section-subtitle">Campur ukuran 500 g dan 1 kg sesuai kebutuhan Anda.</p>
+        </div>
+
+        <div class="size-tabs" role="tablist" aria-label="Pack size">
+          <button type="button" role="tab" id="size-500g" class="size-tab is-active" aria-selected="true">500 g · Rp 60.000</button>
+          <button type="button" role="tab" id="size-1kg" class="size-tab" aria-selected="false">1 kg · Rp 120.000</button>
+        </div>
+      </div>
+
+      <div id="products-grid" class="products-grid"></div>
+    </section>
+
+    <!-- Fulfillment & How-to-Order -->
+    <section id="how-to-order" class="section-block">
+      <div class="panel-card">
+        <div class="section-intro">
+          <h2 id="how-heading" class="section-title">Pengambilan &amp; Pengiriman</h2>
+          <p id="how-sub" class="section-subtitle">Pilih cara terima pesanan — ikut tertulis di ringkasan WhatsApp Anda.</p>
+        </div>
+
+        <div class="fulfill-grid" role="group" aria-label="Fulfillment method">
+          <button type="button" id="fulfill-pickup" class="fulfill-card is-selected" aria-pressed="true">
+            <span class="fulfill-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+                <path d="M2 7h20" />
+              </svg>
+              <span id="fulfill-pickup-title" class="fulfill-title">Ambil di Moro (Gratis)</span>
+            </span>
+            <span id="fulfill-pickup-desc" class="fulfill-desc">Tanpa ongkir. Ambil langsung saat pesanan siap.</span>
+          </button>
+
+          <button type="button" id="fulfill-delivery" class="fulfill-card" aria-pressed="false">
+            <span class="fulfill-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                <path d="M15 18H9" />
+                <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                <circle cx="17" cy="18" r="2" />
+                <circle cx="7" cy="18" r="2" />
+              </svg>
+              <span id="fulfill-delivery-title" class="fulfill-title">Kirim Seluruh Indonesia</span>
+            </span>
+            <span id="fulfill-delivery-desc" class="fulfill-desc">Ongkos kirim dikonfirmasi lewat WhatsApp.</span>
+          </button>
+        </div>
+
+        <ol id="steps-list" class="steps-list"></ol>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p id="footer-line1" class="footer-brand">Kerupuk Atom Narita · Moro, Kepulauan Riau</p>
+      <p id="footer-line2" class="footer-note">Gratis ambil di Moro · Kirim ke seluruh Indonesia</p>
+    </footer>
+  </main>
+
+  <!-- Floating Bottom Order Bar -->
+  <div id="floating-bar" class="floating-bar hidden">
+    <div class="floating-inner">
+      <div class="floating-meta">
+        <span id="floating-summary" class="floating-summary">0 kemasan</span>
+        <span id="floating-total" class="floating-total">Rp 0</span>
+      </div>
+      <button type="button" id="floating-open-btn" class="floating-cta">Lihat Ringkasan</button>
+    </div>
+  </div>
+
+  <!-- Order Summary Modal -->
+  <div id="order-modal" class="modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="modal-title" class="modal-title">Ringkasan Pesanan</h2>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modal-empty" class="modal-empty">
+          <p id="modal-empty-title" class="empty-title">Tas belanja masih kosong</p>
+          <p id="modal-empty-desc" class="empty-desc">Tambahkan varian favorit Anda untuk membuat pesan pesanan WhatsApp.</p>
+        </div>
+
+        <div id="modal-items-wrap" class="modal-items-wrap hidden">
+          <ul id="modal-items" class="modal-items"></ul>
+
+          <div class="modal-fulfill">
+            <button type="button" id="modal-fulfill-pickup" class="modal-toggle is-active" aria-pressed="true">Ambil (Gratis)</button>
+            <button type="button" id="modal-fulfill-delivery" class="modal-toggle" aria-pressed="false">Kirim Paket</button>
+          </div>
+
+          <div class="totals-box">
+            <div class="totals-row">
+              <span id="modal-subtotal-label" class="totals-label">Total Produk</span>
+              <span id="modal-subtotal-val" class="totals-value">Rp 0</span>
+            </div>
+            <p id="modal-shipping-note" class="totals-note">Ambil gratis di Moro (tanpa ongkos kirim).</p>
+          </div>
+
+          <div class="fields-grid">
+            <label class="field-group">
+              <span id="buyer-name-label" class="field-label">Nama (opsional)</span>
+              <input id="buyer-name" type="text" class="field-input" placeholder="Contoh: Rina" />
+            </label>
+            <label class="field-group">
+              <span id="buyer-note-label" class="field-label">Catatan / Kota (opsional)</span>
+              <input id="buyer-note" type="text" class="field-input" placeholder="Contoh: Batam" />
+            </label>
+          </div>
+
+          <div class="preview-group">
+            <label for="wa-preview" id="wa-preview-label" class="preview-label">Pratinjau Pesan WhatsApp</label>
+            <textarea id="wa-preview" class="wa-preview" readonly rows="6"></textarea>
+          </div>
+
+          <div class="modal-actions">
+            <a id="wa-direct-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary modal-action-main hidden">Kirim via WhatsApp</a>
+            <button type="button" id="copy-order-btn" class="btn btn-primary modal-action-main">Salin Pesan Pesanan</button>
+            <button type="button" id="clear-bag-btn" class="btn btn-ghost">Kosongkan</button>
+          </div>
+
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
