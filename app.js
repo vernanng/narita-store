@@ -110,6 +110,26 @@
       clearBtn: "Kosongkan",
       copiedOk: "Pesan pesanan berhasil disalin!",
       copiedFallback: "Teks pesan sudah dipilih — silakan tekan Salin.",
+      faqHeading: "Pertanyaan Umum",
+      faqSub: "Info singkat seputar daya tahan, pengambilan, dan pengiriman.",
+      faqs: [
+        {
+          q: "Berapa lama kerupuk tahan renyah?",
+          a: "Simpan dalam toples atau kemasan tertutup rapat di tempat sejuk dan kering agar tetap renyah hingga beberapa minggu."
+        },
+        {
+          q: "Bagaimana cara ambil gratis di Moro?",
+          a: "Pilih opsi \"Ambil di Moro (Gratis)\" di ringkasan pesanan, lalu kirim pesan WhatsApp untuk menentukan jadwal pengambilan."
+        },
+        {
+          q: "Apakah bisa kirim ke luar Kepulauan Riau?",
+          a: "Ya, pengiriman tersedia ke seluruh Indonesia. Ongkos kirim disesuaikan alamat dan dikonfirmasi lewat WhatsApp sebelum pembayaran."
+        },
+        {
+          q: "Bisa campur varian dan ukuran 500 g / 1 kg?",
+          a: "Tentu! Anda bebas mencampur keempat varian serta ukuran 500 g dan 1 kg dalam satu pesanan."
+        }
+      ],
       footer1: "Kerupuk Atom Narita · Moro, Kepulauan Riau",
       footer2: "Gratis ambil di Moro · Kirim ke seluruh Indonesia",
       waHeader: "Halo Kerupuk Atom Narita, saya ingin memesan:",
@@ -169,6 +189,26 @@
       clearBtn: "Clear Bag",
       copiedOk: "Order message copied!",
       copiedFallback: "Message selected — please press Copy.",
+      faqHeading: "Common Questions",
+      faqSub: "Quick info on freshness, Moro pickup, and shipping.",
+      faqs: [
+        {
+          q: "How long do the crackers stay crisp?",
+          a: "Store in an airtight container or sealed pack in a cool, dry place to stay crisp for weeks."
+        },
+        {
+          q: "How does free pickup in Moro work?",
+          a: "Choose \"Pickup in Moro (Free)\" in your order summary, then send the WhatsApp note to arrange pickup time."
+        },
+        {
+          q: "Do you deliver outside Kepulauan Riau?",
+          a: "Yes, delivery is available across Indonesia. Shipping is confirmed via WhatsApp based on your address before payment."
+        },
+        {
+          q: "Can I mix varieties and 500 g / 1 kg sizes?",
+          a: "Of course! You can freely mix all four varieties and both 500 g and 1 kg packs in one order."
+        }
+      ],
       footer1: "Kerupuk Atom Narita · Moro, Kepulauan Riau",
       footer2: "Free pickup in Moro · Delivery across Indonesia",
       waHeader: "Hello Kerupuk Atom Narita, I would like to order:",
@@ -503,6 +543,14 @@
     fulfillDeliveryTitle: document.getElementById("fulfill-delivery-title"),
     fulfillDeliveryDesc: document.getElementById("fulfill-delivery-desc"),
     stepsList: document.getElementById("steps-list"),
+    faqHeading: document.getElementById("faq-heading"),
+    faqSub: document.getElementById("faq-sub"),
+    faqItems: [
+      { q: document.getElementById("faq-q-0"), a: document.getElementById("faq-a-0") },
+      { q: document.getElementById("faq-q-1"), a: document.getElementById("faq-a-1") },
+      { q: document.getElementById("faq-q-2"), a: document.getElementById("faq-a-2") },
+      { q: document.getElementById("faq-q-3"), a: document.getElementById("faq-a-3") }
+    ],
     footerLine1: document.getElementById("footer-line1"),
     footerLine2: document.getElementById("footer-line2"),
     floatingBar: document.getElementById("floating-bar"),
@@ -510,7 +558,6 @@
     floatingTotal: document.getElementById("floating-total"),
     floatingOpenBtn: document.getElementById("floating-open-btn"),
     orderModal: document.getElementById("order-modal"),
-    modalBackdrop: document.getElementById("modal-backdrop"),
     modalTitle: document.getElementById("modal-title"),
     modalClose: document.getElementById("modal-close"),
     modalEmpty: document.getElementById("modal-empty"),
@@ -871,6 +918,15 @@
 
     renderSteps(c);
 
+    els.faqHeading.textContent = c.faqHeading;
+    els.faqSub.textContent = c.faqSub;
+    c.faqs.forEach(function (item, idx) {
+      if (els.faqItems[idx] && els.faqItems[idx].q && els.faqItems[idx].a) {
+        els.faqItems[idx].q.textContent = item.q;
+        els.faqItems[idx].a.textContent = item.a;
+      }
+    });
+
     els.footerLine1.textContent = c.footer1;
     els.footerLine2.textContent = c.footer2;
 
@@ -883,8 +939,13 @@
       els.floatingBar.className = "floating-bar hidden";
     }
 
-    els.orderModal.className = state.modalOpen ? "modal-root" : "modal-root hidden";
     renderModal(c, summary);
+  }
+
+  function restoreModalFocus() {
+    if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
+      state.lastTrigger.focus();
+    }
   }
 
   function openModal(triggerEl) {
@@ -892,18 +953,29 @@
     state.modalOpen = true;
     setCopyStatus("", false);
     render();
+    if (!els.orderModal.open) {
+      if (typeof els.orderModal.showModal === "function") {
+        els.orderModal.showModal();
+      } else {
+        els.orderModal.setAttribute("open", "");
+      }
+    }
     if (els.modalClose && typeof els.modalClose.focus === "function") {
       els.modalClose.focus();
     }
   }
 
   function closeModal() {
-    if (!state.modalOpen) return;
-    state.modalOpen = false;
-    render();
-    if (state.lastTrigger && typeof state.lastTrigger.focus === "function") {
-      state.lastTrigger.focus();
+    if (!state.modalOpen && !els.orderModal.open) return;
+    if (els.orderModal.open && typeof els.orderModal.close === "function") {
+      els.orderModal.close();
+      return;
     }
+    state.modalOpen = false;
+    if (typeof els.orderModal.removeAttribute === "function") {
+      els.orderModal.removeAttribute("open");
+    }
+    restoreModalFocus();
   }
 
   function copyOrderMessage() {
@@ -994,7 +1066,15 @@
     openModal(els.floatingOpenBtn);
   });
   els.modalClose.addEventListener("click", closeModal);
-  els.modalBackdrop.addEventListener("click", closeModal);
+  els.orderModal.addEventListener("close", function () {
+    state.modalOpen = false;
+    restoreModalFocus();
+  });
+  els.orderModal.addEventListener("click", function (e) {
+    if (e.target === els.orderModal) {
+      closeModal();
+    }
+  });
 
   els.buyerName.addEventListener("input", function () {
     state.buyerName = els.buyerName.value;
@@ -1014,7 +1094,7 @@
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && state.modalOpen) {
+    if (e.key === "Escape" && state.modalOpen && typeof els.orderModal.showModal !== "function") {
       closeModal();
     }
   });

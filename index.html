@@ -132,6 +132,58 @@
       </div>
     </section>
 
+    <!-- Zero-JS Native FAQ -->
+    <section id="faq" class="section-block">
+      <div class="panel-card">
+        <div class="section-intro">
+          <h2 id="faq-heading" class="section-title">Pertanyaan Umum</h2>
+          <p id="faq-sub" class="section-subtitle">Info singkat seputar daya tahan, pengambilan, dan pengiriman.</p>
+        </div>
+
+        <div id="faq-list" class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span id="faq-q-0">Berapa lama kerupuk tahan renyah?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p id="faq-a-0" class="faq-answer">Simpan dalam toples atau kemasan tertutup rapat di tempat sejuk dan kering agar tetap renyah hingga beberapa minggu.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span id="faq-q-1">Bagaimana cara ambil gratis di Moro?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p id="faq-a-1" class="faq-answer">Pilih opsi "Ambil di Moro (Gratis)" di ringkasan pesanan, lalu kirim pesan WhatsApp untuk menentukan jadwal pengambilan.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span id="faq-q-2">Apakah bisa kirim ke luar Kepulauan Riau?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p id="faq-a-2" class="faq-answer">Ya, pengiriman tersedia ke seluruh Indonesia. Ongkos kirim disesuaikan alamat dan dikonfirmasi lewat WhatsApp sebelum pembayaran.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">
+              <span id="faq-q-3">Bisa campur varian dan ukuran 500 g / 1 kg?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <p id="faq-a-3" class="faq-answer">Tentu! Anda bebas mencampur keempat varian serta ukuran 500 g dan 1 kg dalam satu pesanan.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- Footer -->
     <footer class="site-footer">
       <p id="footer-line1" class="footer-brand">Kerupuk Atom Narita · Moro, Kepulauan Riau</p>
@@ -150,10 +202,8 @@
     </div>
   </div>
 
-  <!-- Order Summary Modal -->
-  <div id="order-modal" class="modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div id="modal-backdrop" class="modal-backdrop"></div>
-
+  <!-- Native Order Summary Dialog -->
+  <dialog id="order-modal" class="order-dialog" aria-labelledby="modal-title">
     <div class="modal-sheet">
       <div class="modal-header">
         <h2 id="modal-title" class="modal-title">Ringkasan Pesanan</h2>
@@ -190,11 +240,11 @@
           <div class="fields-grid">
             <label class="field-group">
               <span id="buyer-name-label" class="field-label">Nama (opsional)</span>
-              <input id="buyer-name" type="text" class="field-input" placeholder="Contoh: Rina" />
+              <input id="buyer-name" type="text" class="field-input" autocomplete="name" enterkeyhint="next" placeholder="Contoh: Rina" />
             </label>
             <label class="field-group">
               <span id="buyer-note-label" class="field-label">Catatan / Kota (opsional)</span>
-              <input id="buyer-note" type="text" class="field-input" placeholder="Contoh: Batam" />
+              <input id="buyer-note" type="text" class="field-input" enterkeyhint="done" placeholder="Contoh: Batam" />
             </label>
           </div>
 
@@ -213,6 +263,6 @@
         </div>
       </div>
     </div>
-  </div>
+  </dialog>
 </body>
 </html>

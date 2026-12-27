@@ -310,6 +310,7 @@ textarea:focus-visible {
   line-height: 1.2;
   font-weight: 800;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .hero-desc {
@@ -433,6 +434,7 @@ textarea:focus-visible {
   font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .section-subtitle {
@@ -763,6 +765,63 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
+/* FAQ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item {
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.faq-item[open] {
+  border-color: var(--primary-ring);
+}
+
+.faq-summary {
+  list-style: none;
+  min-height: 48px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-answer {
+  margin: 0;
+  padding: 0 14px 14px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
 /* Footer */
 .site-footer {
   padding-top: 28px;
@@ -842,27 +901,46 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
-/* Modal */
-.modal-root {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+/* Native Order Dialog */
+dialog.order-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  width: 100%;
+  max-width: 100%;
+  max-height: 90vh;
+  max-height: 90dvh;
+  margin: auto 0 0 0;
+  overflow: visible;
 }
 
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
+dialog.order-dialog:not([open]) {
+  display: none;
+}
+
+dialog.order-dialog::backdrop {
   background-color: var(--backdrop);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .modal-sheet {
   position: relative;
-  z-index: 1;
   width: 100%;
   max-height: 90vh;
+  max-height: 90dvh;
   display: flex;
   flex-direction: column;
   background-color: var(--card);
@@ -870,6 +948,16 @@ textarea:focus-visible {
   border-radius: 20px 20px 0 0;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
+}
+
+dialog.order-dialog[open] .modal-sheet {
+  animation: sheet-in 0.2s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.order-dialog[open] .modal-sheet {
+    animation: none;
+  }
 }
 
 .modal-header {
@@ -1189,14 +1277,17 @@ textarea:focus-visible {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .modal-root {
-    align-items: center;
-    padding: 16px;
+  dialog.order-dialog {
+    margin: auto;
+    max-width: 520px;
+    max-height: 86vh;
+    max-height: 86dvh;
+    padding: 0 16px;
   }
 
   .modal-sheet {
-    max-width: 520px;
     max-height: 86vh;
+    max-height: 86dvh;
     border-radius: 20px;
   }
 
